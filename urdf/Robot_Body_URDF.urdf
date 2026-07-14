@@ -1,0 +1,363 @@
+<?xml version="1.0" encoding="utf-8"?>
+<robot name="Robot_Body_URDF">
+  
+  <link name="base_link"/>
+  <joint name="base_Joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="Robot_Body"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+
+<link name="Robot_Body">
+    <inertial>
+      <origin xyz="0.0145331353579016 -0.0241963176623272 0.0299397731574377" rpy="0 0 0" />
+      <mass value="0.0421556016362155" />
+      <inertia ixx="3.87068997692709E-06" ixy="-1.61642237132258E-09" ixz="1.31393256876592E-10" iyy="2.72606438590508E-06" iyz="2.81010499463276E-10" izz="4.23993145206637E-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="1.5708 0 3.14159" />
+      <geometry>
+        <mesh filename="file:/home/ahmed/design_ws/install/mobile_robot_sim/share/mobile_robot_sim/meshes/Robot_Body.STL" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="blue_body">
+        <color rgba="0.10 0.35 0.85 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.01 0 0.03" rpy="0 0 0" />
+      <geometry>
+        <box size="0.30 0.25 0.08"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <link name="FR_Wheel">
+    <inertial>
+      <origin xyz="-1.24241319121587E-07 4.12410473993319E-07 -0.0253335605602116" rpy="0 0 0" />
+      <mass value="0.124726860100009" />
+      <inertia ixx="6.26302397818204E-05" ixy="-6.71611598732319E-11" ixz="-7.09287536173134E-11" iyy="6.263079121769E-05" iyz="4.46038935122146E-11" izz="9.53416544934181E-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file:/home/ahmed/design_ws/install/mobile_robot_sim/share/mobile_robot_sim/meshes/FR_Wheel.STL" />
+      </geometry>
+      <material name="black_wheel">
+        <color rgba="0.05 0.05 0.05 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 -0.025" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.04" length="0.04"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="FR_Joint" type="continuous">
+    <origin xyz="0.1395 -0.13289 -0.015" rpy="-1.5708 -0.36874 0" />
+    <parent link="Robot_Body" />
+    <child link="FR_Wheel" />
+    <axis xyz="0 0 1" />
+  </joint>
+
+  <link name="FL_Wheel">
+    <inertial>
+      <origin xyz="7.88100702697747E-07 7.65232119059878E-08 0.0257180545369002" rpy="0 0 0" />
+      <mass value="0.125103337823579" />
+      <inertia ixx="6.26785013146461E-05" ixy="-2.58926671873076E-09" ixz="5.69196881417924E-10" iyy="6.2680588465043E-05" iyz="3.57140852145314E-09" izz="9.54971897696562E-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file:/home/ahmed/design_ws/install/mobile_robot_sim/share/mobile_robot_sim/meshes/FL_Wheel.STL" />
+      </geometry>
+      <material name="black_wheel">
+        <color rgba="0.05 0.05 0.05 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.025" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.04" length="0.04"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="FL_Joint" type="continuous">
+    <origin xyz="0.1395 0.13289 -0.015" rpy="1.5708 0.78851 3.1416" />
+    <parent link="Robot_Body" />
+    <child link="FL_Wheel" />
+    <axis xyz="0 0 1" />
+  </joint>
+
+  <link name="RR_Wheel">
+    <inertial>
+      <origin xyz="7.95281311360974E-07 1.72677651621989E-08 0.0257180648915672" rpy="0 0 0" />
+      <mass value="0.1251032153857" />
+      <inertia ixx="6.26784637163585E-05" ixy="-2.56270027431966E-09" ixz="5.62646139315691E-10" iyy="6.26805011431225E-05" iyz="3.5035946519632E-09" izz="9.54970902797314E-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file:/home/ahmed/design_ws/install/mobile_robot_sim/share/mobile_robot_sim/meshes/RR_Wheel.STL" />
+      </geometry>
+      <material name="black_wheel">
+        <color rgba="0.05 0.05 0.05 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.025" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.04" length="0.04"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="RR_Joint" type="continuous">
+    <origin xyz="-0.1395 -0.13289 -0.015" rpy="1.5708 -1.258 0" />
+    <parent link="Robot_Body" />
+    <child link="RR_Wheel" />
+    <axis xyz="0 0 -1" />
+  </joint>
+
+  <link name="RL_Wheel">
+    <inertial>
+      <origin xyz="-1.15302234648951E-07 3.42983767331884E-07 -0.0253336518661428" rpy="0 0 0" />
+      <mass value="0.12472579900137" />
+      <inertia ixx="6.26301441956434E-05" ixy="1.75521581081593E-11" ixz="-8.38999493141022E-11" iyy="6.26306041751757E-05" iyz="1.39486186970735E-10" izz="9.53416204140933E-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file:/home/ahmed/design_ws/install/mobile_robot_sim/share/mobile_robot_sim/meshes/RL_Wheel.STL" />
+      </geometry>
+      <material name="black_wheel">
+        <color rgba="0.05 0.05 0.05 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 -0.025" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.04" length="0.04"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="RL_Joint" type="continuous">
+    <origin xyz="-0.1395 0.13289 -0.015" rpy="-1.5708 1.0307 3.1416" />
+    <parent link="Robot_Body" />
+    <child link="RL_Wheel" />
+    <axis xyz="0 0 -1" />
+  </joint>
+
+  <link name="screw_link">
+    <inertial>
+      <origin xyz="-1.6260833278714E-05 -0.000546921979171659 0.011129848814365" rpy="0 0 0" />
+      <mass value="0.0405453224264073" />
+      <inertia ixx="3.371325118281E-05" ixy="-4.76274956441428E-09" ixz="4.32252567176478E-07" iyy="3.354966254448E-05" iyz="-2.11514914269715E-08" izz="7.14755648110848E-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file:/home/ahmed/design_ws/install/mobile_robot_sim/share/mobile_robot_sim/meshes/screw_link.STL" />
+      </geometry>
+      <material name="black_wheel">
+        <color rgba="0.05 0.05 0.05 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.01" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.02" length="0.03"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="screw_Joint" type="continuous">
+    <origin xyz="0.1155 0 0.0545" rpy="1.5708 1.2477 3.1416" />
+    <parent link="Robot_Body" />
+    <child link="screw_link" />
+    <axis xyz="0 0 1" />
+  </joint>
+<!--Adding the sensor IMU--> 
+<link name="imu_link"> 
+<inertial> 
+<mass value="0.05"/> 
+<origin xyz="0 0 0" rpy="0 0 0"/> 
+<inertia ixx="1e-5" ixy="0" ixz="0" 
+iyy="1e-5" iyz="0" 
+izz="1e-5"/> 
+</inertial> 
+<visual> 
+<geometry> 
+<box size="0.02 0.02 0.01"/> 
+</geometry> 
+</visual> 
+<collision> 
+<geometry> 
+<box size="0.02 0.02 0.01"/> 
+</geometry> 
+</collision> 
+</link> 
+<joint name="imu_joint" type="fixed"> 
+<parent link="Robot_Body"/> 
+<child link="imu_link"/> 
+<origin xyz="0 0 0.05" rpy="0 0 0"/> 
+</joint> 
+
+<!-- ── Link 1 ── -->
+<link name="ultrasonic_link1">
+    <visual>
+        <geometry><cylinder radius="0.01" length="0.02"/></geometry>
+    </visual>
+    <collision>
+        <geometry><cylinder radius="0.01" length="0.02"/></geometry>
+    </collision>
+    <inertial>
+        <mass value="0.1"/>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <inertia ixx="1e-5" ixy="0" ixz="0" iyy="1e-5" iyz="0" izz="1e-5"/>
+    </inertial>
+</link>
+
+<joint name="ultrasonic_joint1" type="fixed">
+    <parent link="Robot_Body"/>
+    <child link="ultrasonic_link1"/>
+    <origin xyz="0.14 0.065 0.02" rpy="0 0 0"/>
+</joint>
+
+<!-- ── Link 2 ── -->
+<link name="ultrasonic_link2">
+    <visual>
+        <geometry><cylinder radius="0.01" length="0.02"/></geometry>
+    </visual>
+    <collision>
+        <geometry><cylinder radius="0.01" length="0.02"/></geometry>
+    </collision>
+    <inertial>
+        <mass value="0.1"/>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <inertia ixx="1e-5" ixy="0" ixz="0" iyy="1e-5" iyz="0" izz="1e-5"/>
+    </inertial>
+</link>
+
+<joint name="ultrasonic_joint2" type="fixed">
+    <parent link="Robot_Body"/>
+    <child link="ultrasonic_link2"/>
+    <origin xyz="0.14 -0.065 0.02" rpy="0 0 0"/>
+</joint>
+
+
+  <ros2_control name="RobotSystem" type="system">
+    <hardware>
+        <plugin>gz_ros2_control/GazeboSimSystem</plugin>
+    </hardware>
+    <joint name="FR_Joint">
+        <command_interface name="velocity">
+            <param name="min">-1</param>
+            <param name="max">1</param>
+        </command_interface>
+        <state_interface name="velocity"/>
+        <state_interface name="position"/>
+    </joint>
+    <joint name="FL_Joint">
+        <command_interface name="velocity">
+            <param name="min">-1</param>
+            <param name="max">1</param>
+        </command_interface>
+        <state_interface name="velocity"/>
+        <state_interface name="position"/>
+    </joint>
+    <joint name="RL_Joint">
+        <command_interface name="velocity">
+            <param name="min">-1</param>
+            <param name="max">1</param>
+        </command_interface>
+        <state_interface name="velocity"/>
+        <state_interface name="position"/>
+    </joint>
+    <joint name="RR_Joint">
+        <command_interface name="velocity">
+            <param name="min">-1</param>
+            <param name="max">1</param>
+        </command_interface>
+        <state_interface name="velocity"/>
+        <state_interface name="position"/>
+    </joint>
+    <joint name="screw_Joint">
+        <command_interface name="velocity">
+            <param name="min">-1</param>
+            <param name="max">1</param>
+        </command_interface>
+        <state_interface name="velocity"/>
+        <state_interface name="position"/>
+    </joint>
+  </ros2_control>
+
+  <gazebo>
+    <plugin filename="gz_ros2_control-system" name="gz_ros2_control::GazeboSimROS2ControlPlugin">
+        <parameters>/home/ahmed/design_ws/install/mobile_robot_sim/share/mobile_robot_sim/config/joint_controllers.yaml</parameters>
+    </plugin>
+  </gazebo>
+<!--Adding IMU Sensor Plugin--> 
+<gazebo reference="imu_link"> 
+<sensor name="imu_sensor" type="imu"> 
+<always_on>true</always_on> 
+<update_rate>50</update_rate> 
+<topic>imu</topic> 
+<gz_frame_id>imu_link</gz_frame_id> 
+<plugin 
+filename="gz-sim-imu-system" 
+name="gz::sim::systems::Imu"/> 
+</sensor> 
+</gazebo> 
+
+<!-- ── Sensor 1 ── -->
+<gazebo reference="ultrasonic_link1">
+    <sensor name="ultrasonic_sensor1" type="gpu_lidar">
+
+        <update_rate>50</update_rate>
+        <topic>scan1</topic>
+        <ray>
+                <scan> 
+            <horizontal> 
+                <samples>640</samples> 
+                <resolution>1</resolution> 
+                <min_angle>-0.26</min_angle> 
+                <max_angle>0.26</max_angle> 
+            </horizontal> 
+        </scan> 
+            <range>
+                <min>0.08</min>
+                <max>1.0</max>
+                <resolution>0.01</resolution>
+            </range>
+        </ray>
+        <always_on>1</always_on>
+        <visualize>true</visualize>
+    </sensor>
+</gazebo>
+
+<!-- ── Sensor 2 ── -->
+<gazebo reference="ultrasonic_link2">
+    <sensor name="ultrasonic_sensor2" type="gpu_lidar">
+   
+        <update_rate>50</update_rate>
+        <topic>scan2</topic>
+        <ray>
+             <scan> 
+            <horizontal> 
+                <samples>640</samples> 
+                <resolution>1</resolution> 
+                <min_angle>-0.26</min_angle> 
+                <max_angle>0.26</max_angle> 
+            </horizontal> 
+        </scan> 
+            <range>
+                <min>0.08</min>
+                <max>1.0</max>
+                <resolution>0.01</resolution>
+            </range>
+        </ray>
+        <always_on>1</always_on>
+        <visualize>true</visualize>
+    </sensor>
+</gazebo>
+
+</robot>
